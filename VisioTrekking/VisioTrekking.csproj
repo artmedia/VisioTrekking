@@ -24,4 +24,7 @@
   <ItemGroup>
     <PackageReference Update="Microsoft.Maui.Controls" Version="10.0.130" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="assets\" />
+  </ItemGroup>
 </Project>
