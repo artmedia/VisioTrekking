@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="VisioTrekking.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             BackgroundColor="#1B2014" Title="VisioTrekking">
+    <Grid>
+        <!-- Schermata iniziale -->
+        <ScrollView x:Name="StartView">
+            <VerticalStackLayout Padding="24,64,24,24" Spacing="16">
+                <Label Text="VisioTrekking" FontSize="34" FontAttributes="Bold" TextColor="#E9E2CF" />
+                <Label Text="ver 2026.11.30.1" FontSize="24" TextColor="#E9E2CF" />
+                <Label Text="Scegli un tracciato GPX: la camera mostrerà una linea rossa lungo il sentiero."
+                       TextColor="#B9B39F" />
+                <Button Text="Scegli un file GPX" Clicked="OnPickGpx" />
+                <Label x:Name="InfoLabel" TextColor="#E9E2CF" />
+                <Button x:Name="StartBtn" Text="Avvia la realtà aumentata" IsEnabled="False"
+                        BackgroundColor="#E0302B" TextColor="White" Clicked="OnStart" />
+                <Label x:Name="ErrLabel" TextColor="#FFB454" />
+                <Label TextColor="#B9B39F" FontSize="13"
+                       Text="Tieni il telefono in verticale. Se la linea appare spostata, ruota il telefono a forma di 8 per calibrare la bussola. Il GPS ha un errore di qualche metro: la linea indica la direzione, non la corsia esatta." />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Schermata AR -->
+        <Grid x:Name="ArView" IsVisible="False">
+            <toolkit:CameraView x:Name="Camera" />
+            <GraphicsView x:Name="Overlay" InputTransparent="True" />
+
+            <Border VerticalOptions="Start" Margin="12,48,128,0" Padding="10" BackgroundColor="#B8141A0E" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <VerticalStackLayout>
+                    <Label x:Name="StatusLabel" Text="In attesa del GPS…" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                    <Label x:Name="DetailLabel" FontSize="13" TextColor="#E9E2CF" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="SettingsPanel" IsVisible="False" VerticalOptions="End" Margin="12,0,12,84" Padding="12" BackgroundColor="#E61B2014" StrokeThickness="0">
+                <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                <VerticalStackLayout Spacing="2">
+                    <Label x:Name="SettingsLabel" FontSize="13" TextColor="#E9E2CF" />
+                    <Label Text="Campo visivo (°)" FontSize="12" TextColor="#B9B39F" />
+                    <Slider x:Name="SFov" Minimum="40" Maximum="90" Value="65" ValueChanged="OnSlider" />
+                    <Label Text="Distanza di visualizzazione (m)" FontSize="12" TextColor="#B9B39F" />
+                    <Slider x:Name="SRad" Minimum="50" Maximum="500" Value="150" ValueChanged="OnSlider" />
+                    <Label Text="Soglia fuori percorso (m)" FontSize="12" TextColor="#B9B39F" />
+                    <Slider x:Name="STol" Minimum="10" Maximum="80" Value="25" ValueChanged="OnSlider" />
+                    <Label Text="Altezza degli occhi (m)" FontSize="12" TextColor="#B9B39F" />
+                    <Slider x:Name="SEye" Minimum="1" Maximum="2" Value="1.5" ValueChanged="OnSlider" />
+                    <Label Text="Declinazione magnetica (°, Piemonte ≈ +4)" FontSize="12" TextColor="#B9B39F" />
+                    <Slider x:Name="SDecl" Minimum="-10" Maximum="10" Value="4" ValueChanged="OnSlider" />
+                    <HorizontalStackLayout Spacing="8"><Switch Toggled="OnSim" /><Label Text="Simula posizione sul punto di partenza" VerticalOptions="Center" TextColor="#E9E2CF" /></HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="8"><Switch Toggled="OnInvert" /><Label Text="Inverti orientamento (se la linea si muove al contrario)" VerticalOptions="Center" TextColor="#E9E2CF" /></HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout VerticalOptions="End" HorizontalOptions="Center" Spacing="12" Margin="0,0,0,28">
+                <Button Text="Impostazioni" Clicked="OnToggleSettings" BackgroundColor="#CC141A0E" TextColor="White" />
+                <Button Text="Esci" Clicked="OnExit" BackgroundColor="#CC141A0E" TextColor="White" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>
