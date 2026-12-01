@@ -8,6 +8,8 @@
 
 Il progetto nasce nell'ambito delle attività di [Slow Trekking](https://www.slowtrekking.it), associazione culturale che organizza escursioni in Langa e Roero.
 
+<img src="VisioTrekking/assets/VisioTrekking.png" alt="VisioTrekking app per smartphone che mostra un tracciato GPX in realtà aumentata" />
+
 > ⚠️ **Stato del progetto: sperimentale.** Il codice non è ancora stato validato sul campo su un'ampia gamma di dispositivi. Vedi [Limiti noti](#limiti-noti).
 
 ---
